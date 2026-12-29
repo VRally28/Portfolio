@@ -323,8 +323,7 @@ var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachS
  }catch(e){G=null}
  return G;
 };
-var seen;try{seen=sessionStorage.getItem('vrPre')}catch(e){}
-if(seen||location.hash.length>1)return;
+if(location.hash.length>1)return;
 
 var el=d.createElement('div');el.id='pre';el.setAttribute('role','status');
 el.innerHTML='<i>Loading</i><b aria-hidden="true">0%</b>';d.body.insertBefore(el,d.body.firstChild);
@@ -365,7 +364,6 @@ function particles(){
 }
 function show(){
  if(over)return;shown=performance.now();el.className='show';
- try{sessionStorage.setItem('vrPre','1')}catch(e){}
  var ok=false;if(!still)try{ok=particles()}catch(e){}
  if(!ok)el.insertAdjacentHTML('afterbegin','<svg viewBox="4 4 24 24" aria-hidden="true"><path d="'+M+'" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>');
 }
@@ -374,13 +372,13 @@ function block(e){e.preventDefault()}
 function key(e){if(e.key==='Tab')end();else if(/^( |Arrow|Page|Home|End)/.test(e.key))e.preventDefault()}
 addEventListener('wheel',block,{passive:false});addEventListener('touchmove',block,{passive:false});addEventListener('keydown',key);
 function end(){
- if(over)return;over=true;cancelAnimationFrame(raf);clearTimeout(st);clearTimeout(cap);
+ if(over)return;over=true;cancelAnimationFrame(raf);clearTimeout(cap);
  removeEventListener('wheel',block);removeEventListener('touchmove',block);removeEventListener('keydown',key);
  var cb=run;run=null;if(cb)try{cb()}catch(e){console.warn(e)}
  parts=null;if(!shown){el.remove();return}
  el.classList.add('out');setTimeout(function(){el.remove()},620);
 }
-var st=setTimeout(show,300),cap=setTimeout(end,4000);
+var cap=setTimeout(end,4000);show();
 function wait(){
  if(over)return;
  if(run&&(!shown||(performance.now()-shown>=700&&(!parts||parts.k>.97))))end();else setTimeout(wait,40);
