@@ -13,6 +13,16 @@
       "schedule": "0 1 * * *"
     }
   ],
+  "rewrites": [
+    {
+      "source": "/api/db-check",
+      "destination": "/api/health?check=database"
+    },
+    {
+      "source": "/api/redis-check",
+      "destination": "/api/health?check=redis"
+    }
+  ],
   "headers": [
     {
       "source": "/api/dashboard",
