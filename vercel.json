@@ -1,0 +1,27 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron-github-sync",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron-codechef-sync",
+      "schedule": "30 0 * * *"
+    },
+    {
+      "path": "/api/cron-leetcode-sync",
+      "schedule": "0 1 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/dashboard",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
+}
